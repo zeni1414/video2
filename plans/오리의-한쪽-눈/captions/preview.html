@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>자막 미리보기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#20302f;color:#fff6dc;font:16px/1.5 "Malgun Gothic",sans-serif}
+main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;min-height:100vh}
+.stage{position:relative;overflow:hidden;background:#111 center/cover}.stage>*{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;border:0}
+iframe{pointer-events:none;background:transparent;color-scheme:normal}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:560px}
+button{font:inherit;padding:6px 12px;border:2px solid #fff6dc;background:none;color:inherit;cursor:pointer}button.on{background:#ffc93c;color:#2b211a;border-color:#ffc93c}
+button:focus-visible,input:focus-visible{outline:3px solid #8fc6ff}input{width:min(420px,90vw)}small{opacity:.85}
+.sheet{display:grid;grid-template-columns:repeat(6,270px);gap:14px;padding:14px;width:max-content}.sheet figure{margin:0}.sheet figcaption{font-size:18px;padding-bottom:4px}
+</style></head><body><script type="application/json" id="info">{"total":48,"bg":{"1":"sunset.jpg","2":"sunset-rumo.jpg","3":"sunset-rumo.jpg","4":"sunset.jpg","5":"sunset.jpg","6":"night-rumo.jpg","7":"night-brain.jpg","8":"night-brain.jpg","9":"night-reed.jpg","10":"night-rumo.jpg","11":"night-rumo.jpg","12":"day.jpg"},"areas":{"설명":"1080x1920 화면에서 앱 버튼과 설명에 가리지 않는 자리. bands는 [위, 아래, 왼쪽, 오른쪽] 픽셀. HyperFrames 0.10.79의 안전 영역 값을 옮겼습니다. 앱 화면이 바뀌면 여기만 고칩니다.","shorts":{"이름":"유튜브 쇼츠","bands":[[288,1248,48,888]]},"reels":{"이름":"인스타그램 릴스","bands":[[268.8,1248,64.8,1015.2]]},"tiktok":{"이름":"틱톡","bands":[[240,840,120,960],[840,1260,120,780]]}},"shots":[{"n":1,"start":0,"len":3},{"n":2,"start":3,"len":4},{"n":3,"start":7,"len":4},{"n":4,"start":11,"len":4},{"n":5,"start":15,"len":4},{"n":6,"start":19,"len":4},{"n":7,"start":23,"len":5},{"n":8,"start":28,"len":4},{"n":9,"start":32,"len":5},{"n":10,"start":37,"len":4},{"n":11,"start":41,"len":4},{"n":12,"start":45,"len":3}]}</script><script>
+const I=JSON.parse(document.getElementById('info').textContent),COL={shorts:'#ff4d4d',reels:'#ff8ad8',tiktok:'#5ff2ff'},NS='http://www.w3.org/2000/svg';
+function lines(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 1080 1920');
+ for(const k in COL){const b=I.areas[k].bands,p=document.createElementNS(NS,'path');let d='M'+b[0][2]+' '+b[0][0];
+  for(const r of b)d+='L'+r[3]+' '+r[0]+'L'+r[3]+' '+r[1];for(const r of [...b].reverse())d+='L'+r[2]+' '+r[1]+'L'+r[2]+' '+r[0];
+  p.setAttribute('d',d+'Z');p.setAttribute('fill','none');p.setAttribute('stroke',COL[k]);p.setAttribute('stroke-width',5);p.setAttribute('stroke-dasharray','22 12');s.append(p)}return s}
+function stage(w){const d=document.createElement('div'),f=document.createElement('iframe'),g=lines(),k=w/1080;d.className='stage';d.style.width=w+'px';d.style.height=w*16/9+'px';f.src='index.html';f.title='자막';
+ f.style.transform=g.style.transform='scale('+k+')';d.append(f,g);
+ return{d,f,g,seek(t){f.contentWindow.postMessage({seek:t},'*');const s=I.shots.findLast(s=>s.start<=t)||I.shots[0];d.style.backgroundImage=I.bg[s.n]?'url(assets/'+I.bg[s.n]+')':'none';return s}}}
+if(location.hash==='#sheet'){const m=document.createElement('div');m.className='sheet';document.body.append(m);let left=I.shots.length;
+ for(const s of I.shots){const v=stage(270),c=document.createElement('figure'),h=document.createElement('figcaption');h.textContent=s.n+'번';c.append(h,v.d);m.append(c);v.f.onload=()=>{v.seek(s.start+s.len-.5);if(!--left)setTimeout(()=>window.sheetReady=true,800)}}
+}else{const m=document.createElement('main');document.body.append(m);const v=stage(Math.max(200,Math.min(innerWidth-28,(innerHeight-190)*9/16,480)));m.append(v.d);
+ const B=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);return b},r=document.createElement('input');r.type='range';r.max=I.total;r.step=.01;r.value=0;r.setAttribute('aria-label','재생 위치');
+ const say=document.createElement('small'),bar=document.createElement('div');bar.className='bar';let t=0,on=false,last=0;
+ const show=()=>{const s=v.seek(t);r.value=t;say.textContent=s.n+'번 샷 · '+t.toFixed(1)+'초 / '+I.total+'초'};
+ const play=B('재생',b=>{on=!on;if(t>=I.total)t=0;b.textContent=on?'멈춤':'재생';last=performance.now();if(on)requestAnimationFrame(go)});
+ function go(n){if(!on)return;t+=(n-last)/1000;last=n;if(t>=I.total){t=I.total;on=false;play.textContent='재생'}show();if(on)requestAnimationFrame(go)}
+ const jump=d=>{const i=I.shots.findLastIndex(s=>s.start<=t),s=I.shots[Math.max(0,Math.min(I.shots.length-1,i+d))];t=s.start+Math.min(1.4,s.len-.3);show()};
+ const safe=B('안전선',b=>{const o=b.classList.toggle('on');v.g.style.display=o?'':'none'});safe.className='on';
+ bar.append(B('이전 샷',()=>jump(-1)),play,B('다음 샷',()=>jump(1)),safe);r.oninput=()=>{t=+r.value;show()};
+ const note=document.createElement('small');note.textContent='뒤 그림은 읽기 확인용 임시 배경이며 실제 샷이 아닙니다. 점선: 빨강 쇼츠, 분홍 릴스, 하늘 틱톡';
+ m.append(r,say,bar,note);v.f.onload=()=>{t=1.4;show()}}
+</script></body></html>

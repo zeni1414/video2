@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>자막: 연못의 오리는 왜 한쪽 눈을 뜨고 잘까</title>
+    <!-- tools/caption-build.mjs가 만든 파일입니다. 문구는 plan.html, 강조는 captions.json에서 고칩니다. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Heejoy"; src: url("assets/HEEJOY-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: block; }
+      html, body { margin: 0; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Heejoy", sans-serif; font-weight: 800; }
+      .clip { position: absolute; inset: 0; }
+      /* 상단에서 세 앱의 안전선이 모두 겹치는 자리: 가로 120~888, 위 288 */
+      .cap { position: absolute; left: 136px; top: 302px; width: 740px; display: flex; flex-direction: column; align-items: flex-start; visibility: hidden; }
+      .card, .tag { --s: 10px; clip-path: polygon(var(--s) 0, calc(100% - var(--s)) 0, calc(100% - var(--s)) var(--s), 100% var(--s), 100% calc(100% - var(--s)), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s)) 100%, var(--s) 100%, var(--s) calc(100% - var(--s)), 0 calc(100% - var(--s)), 0 var(--s), var(--s) var(--s)); }
+      .card { background: #2b211a; padding: 8px 8px 16px; }
+      .paper { background: #fff6dc; border-left: 16px solid #e2703a; padding: 18px 26px 20px 22px; }
+      p { margin: 0; font-size: 72px; line-height: 90px; color: #2b211a; white-space: nowrap; }
+      .big p { font-size: 146px; line-height: 166px; }
+      .tag { background: #14585a; color: #fff; font-size: 54px; line-height: 62px; padding: 10px 26px 12px; margin: -8px 0 0 26px; z-index: 1; }
+      .mark { position: relative; display: inline-block; }
+      .mark i { position: absolute; left: -5px; right: -5px; top: 10%; bottom: 6%; transform-origin: left center; }
+      .mark b { position: relative; font-weight: inherit; }
+      .wake i { background: #ffc93c; }
+      .sleep i { background: #8fc6ff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48" data-width="1080" data-height="1920">
+      <section id="shot-1" class="clip" data-start="0" data-duration="3" data-track-index="1">
+        <div class="cap" id="cap-1">
+          <div class="card"><div class="paper"><p>모두 잠든 연못.</p><p>한 녀석이 <span class="mark wake"><i></i><b>눈을 떴다</b></span>.</p></div></div>
+        </div>
+      </section>
+      <section id="shot-2" class="clip" data-start="3" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-2">
+          <div class="card"><div class="paper"><p><span class="mark wake"><i></i><b>자는 척</b></span>일까?</p><p>직접 알아봐야겠다.</p></div></div>
+        </div>
+      </section>
+      <section id="shot-3" class="clip" data-start="7" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-3">
+          <div class="card"><div class="paper"><p>잠은 두 눈 감고 자는 법.</p><p><span class="mark wake"><i></i><b>수상하다</b></span>.</p></div></div>
+        </div>
+      </section>
+      <section id="shot-4" class="clip" data-start="11" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-4">
+          <div class="card"><div class="paper"><p>친구들 사이 녀석은</p><p><span class="mark sleep"><i></i><b>두 눈 감고</b></span> 쿨쿨.</p></div></div>
+          <div class="tag"><span>가운데 자리</span></div>
+        </div>
+      </section>
+      <section id="shot-5" class="clip" data-start="15" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-5">
+          <div class="card"><div class="paper"><p>맨 끝 녀석은</p><p><span class="mark wake"><i></i><b>바깥쪽 눈</b></span>만 떴다.</p></div></div>
+          <div class="tag"><span>끝자리</span></div>
+        </div>
+      </section>
+      <section id="shot-6" class="clip" data-start="19" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-6">
+          <div class="card"><div class="paper"><p>왜 하필</p><p><span class="mark wake"><i></i><b>바깥쪽 눈</b></span>일까?</p></div></div>
+        </div>
+      </section>
+      <section id="shot-7" class="clip" data-start="23" data-duration="5" data-track-index="1">
+        <div class="cap" id="cap-7">
+          <div class="card"><div class="paper"><p>비밀은 뇌에 있었다.</p><p>반쪽은 <span class="mark sleep"><i></i><b>쿨쿨 자고</b></span>,</p></div></div>
+          <div class="tag"><span>반쪽은 잠</span></div>
+        </div>
+      </section>
+      <section id="shot-8" class="clip" data-start="28" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-8">
+          <div class="card"><div class="paper"><p>나머지 반쪽은</p><p><span class="mark wake"><i></i><b>깨어 있는</b></span> 거였다!</p></div></div>
+          <div class="tag"><span>반쪽은 깨어 있음</span></div>
+        </div>
+      </section>
+      <section id="shot-9" class="clip" data-start="32" data-duration="5" data-track-index="1">
+        <div class="cap" id="cap-9">
+          <div class="card"><div class="paper"><p>깨어 있는 반쪽으로</p><p><span class="mark wake"><i></i><b>적이 오는지</b></span> 살핀다.</p></div></div>
+          <div class="tag"><span>망보는 중</span></div>
+        </div>
+      </section>
+      <section id="shot-10" class="clip" data-start="37" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-10">
+          <div class="card"><div class="paper"><p><span class="mark wake"><i></i><b>청둥오리 실험</b></span>에서</p><p>연구자가 본 모습이다.</p></div></div>
+        </div>
+      </section>
+      <section id="shot-11" class="clip" data-start="41" data-duration="4" data-track-index="1">
+        <div class="cap" id="cap-11">
+          <div class="card"><div class="paper"><p>반은 <span class="mark sleep"><i></i><b>자고</b></span>,</p><p>반은 <span class="mark wake"><i></i><b>망보는 중</b></span>!</p></div></div>
+        </div>
+      </section>
+      <section id="shot-12" class="clip" data-start="45" data-duration="3" data-track-index="1">
+        <div class="cap big" id="cap-12">
+          <div class="card"><div class="paper"><p>와, <span class="mark wake"><i></i><b>몰랐네</b></span>!</p></div></div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      document.querySelectorAll(".clip").forEach((clip) => {
+        const cap = clip.querySelector(".cap"), start = +clip.dataset.start, end = start + +clip.dataset.duration;
+        tl.set(cap, { visibility: "visible" }, start + 0.1);
+        tl.fromTo(cap, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "back.out(1.6)" }, start + 0.1);
+        clip.querySelectorAll(".mark i").forEach((m, i) => {
+          tl.fromTo(m, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "steps(6)" }, start + 0.55 + i * 0.5);
+        });
+        tl.to(cap, { opacity: 0, duration: 0.12, ease: "power2.in" }, end - 0.14);
+        tl.set(cap, { opacity: 0, visibility: "hidden" }, end - 0.02);
+      });
+      window.__timelines = window.__timelines || {};
+      window.__timelines.main = tl;
+      // 미리보기 페이지(preview.html)가 시각을 알려 줄 때만 쓰입니다.
+      window.addEventListener("message", (e) => { if (e.data && typeof e.data.seek === "number") tl.time(e.data.seek); });
+    </script>
+  </body>
+</html>
