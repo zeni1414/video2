@@ -28,7 +28,8 @@
           "행동 하나": "움직임 딱 하나",
           "끝 모습": "행동이 끝난 순간",
           "카메라": "",
-          "내레이션": "",
+          "대사": "",
+          "자막": "",
           "화면 글자": "",
           "소리": ""
         }
@@ -58,7 +59,7 @@ h3{font-size:19px;margin:0}
 #check b{color:var(--teal)}#check.bad b{color:var(--coral)}
 .bones{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .bones dt,.k{font-weight:700;color:var(--teal);font-size:14px}
-dl,dd,ul{margin:0}ul{padding-left:1.2em}
+dl,dd,ul{margin:0}.more>div>div+div{white-space:pre-line}ul{padding-left:1.2em}
 .wrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;background:var(--paper);border:2px solid var(--ink)}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #b9c9cf;vertical-align:top}
@@ -103,8 +104,12 @@ all.forEach((s,i)=>{const n=s['번호'];
   if(!(+s['길이']>0))w.push(`샷 ${n}의 길이가 없습니다.`);
   for(const k of ['시작 모습','행동 하나','끝 모습'])if(!s[k])w.push(`샷 ${n}의 "${k}"이 비어 있습니다.`);
   if(/그리고|면서|[가-힣] (뒤|다음)[ ,]|고 나서|고는 /.test(s['행동 하나']||''))w.push(`샷 ${n}에 행동이 둘 이상일 수 있습니다.`);
-  const len=(s['내레이션']||'').replace(/[^가-힣A-Za-z0-9]/g,'').length;
-  if(len>s['길이']*6.5)w.push(`샷 ${n}의 내레이션이 ${s['길이']}초 안에 읽기에는 깁니다(${len}자).`)});
+  const say=s['대사']||s['내레이션']||'',len=say.replace(/[^가-힣A-Za-z0-9]/g,'').length;
+  if(len>s['길이']*6.5)w.push(`샷 ${n}의 대사가 ${s['길이']}초 안에 읽기에는 깁니다(${len}자).`);
+  const sub=(s['자막']||'').split('\n'),shown=[...sub.join('')+(s['화면 글자']||'').replace(/\n/g,'')].length;
+  if(sub.length>2)w.push(`샷 ${n}의 자막이 ${sub.length}줄입니다. 두 줄까지입니다.`);
+  sub.forEach((x,j)=>{if([...x].length>15)w.push(`샷 ${n}의 자막 ${j+1}번째 줄이 ${[...x].length}자입니다. 15자까지입니다.`)});
+  if(shown>s['길이']*12)w.push(`샷 ${n}의 화면에 글자가 ${shown}자입니다. ${s['길이']}초에는 ${Math.floor(s['길이']*12)}자까지입니다.`)});
 $('check').append(el('b','',w.length?'확인할 점':'기본 점검을 통과했습니다'));
 if(w.length){$('check').classList.add('bad');const u=el('ul');w.forEach(x=>u.append(el('li','',x)));$('check').append(u)}
 for(const [k,v] of Object.entries(P['뼈대']||{})){const d=el('div');d.append(el('dt','',k),el('dd','',v));$('bones').append(d)}
@@ -115,7 +120,7 @@ scenes.forEach((s,i)=>{const L=s['샷']||[],r=el('tr'),nums=L.map(x=>x['번호']
   L.forEach(x=>{const a=el('article','shot'),n=el('div','num'),b=el('div'),f=el('div','flow'),from=t;t=Math.round((t+(+x['길이']||0))*10)/10;
     n.append(el('strong','',x['번호']),el('span','',x['길이']+'초'),el('span','',`${from}~${t}초`));
     f.append(pair('시작 모습',x['시작 모습']),pair('행동 하나',x['행동 하나'],'act'),pair('끝 모습',x['끝 모습']));b.append(f);
-    const m=el('div','more');['카메라','내레이션','화면 글자','소리'].forEach(k=>x[k]&&m.append(pair(k,x[k])));if(m.children.length)b.append(m);
+    const m=el('div','more');['대사','내레이션','자막','화면 글자','카메라','소리'].forEach(k=>x[k]&&m.append(pair(k,x[k])));if(m.children.length)b.append(m);
     a.append(n,b);$('shots').append(a)})});
 for(const k of ['새로 만들 것','조심할 점','출처']){const L=P[k]||[];if(!L.length)continue;const b=el('div','box'),u=el('ul');
   L.forEach(x=>{const li=el('li');if(x&&x['이름']){if(/^https?:\/\//.test(x['주소']||'')){const a=el('a','',x['이름']);a.href=x['주소'];li.append(a)}else li.textContent=x['이름']}else li.textContent=x;u.append(li)});
